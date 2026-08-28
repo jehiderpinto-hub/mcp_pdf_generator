@@ -1,0 +1,32 @@
+[project]
+name = "mcp-pdf-generator"
+version = "0.1.0"
+description = "Guarda PDFs en un volumen de databricks"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.12",
+    "mcp[cli]>=1.14.0",
+    "uvicorn>=0.34.2",
+    "databricks-sdk==0.133.0",
+    "pydantic>=2",
+    "fastmcp>=2.12.5",
+    "reportlab>=4.0.0",
+    "requests>=2.31.0",
+]
+
+[dependency-groups]
+dev = [
+    "databricks-mcp",
+    "pytest",
+    "pypdf",
+]
+
+[project.scripts]
+pdf-generator-mcp = "server.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["server"]

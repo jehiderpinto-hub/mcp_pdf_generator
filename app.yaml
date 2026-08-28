@@ -1,0 +1,4 @@
+command: ["uv", "run", "pdf-generator-mcp"]
+env:
+  - name: "PDF_TARGET_VOLUME"
+    value: "/Volumes/brz_dev/default/test_mcp"
